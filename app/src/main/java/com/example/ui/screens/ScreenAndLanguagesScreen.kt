@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddToHomeScreen
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Language
@@ -56,6 +57,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.system.HomePinHelper
 import com.example.system.MitbLanguages
 
 @Composable
@@ -119,10 +121,56 @@ fun ScreenAndLanguagesScreen(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "فعّل الشير سكرين لحل الأسئلة، وحمّل اللغات الإضافية.",
+                    text = "ثبّت MITB على الشاشة الرئيسية، فعّل الشير سكرين لحل الأسئلة، وحمّل اللغات الإضافية.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            // Pin MITB to Home Screen Card
+            item {
+                Card(
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), RoundedCornerShape(20.dp))
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.AddToHomeScreen,
+                            contentDescription = "تثبيت على الشاشة الرئيسية",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "تثبيت MITB على الشاشة الرئيسية",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "أضف أيقونة الروبوت مباشرة إلى شاشة هاتفك الرئيسية.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Button(
+                            onClick = {
+                                val msg = HomePinHelper.pinMitbToHomeScreen(context)
+                                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                            },
+                            modifier = Modifier.testTag("pin_to_home_button")
+                        ) {
+                            Text("تثبيت")
+                        }
+                    }
+                }
             }
 
             // 1. Screen Share Card

@@ -96,6 +96,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.data.ai.AssistantMode
 import com.example.data.local.ChatMessageEntity
+import com.example.system.HomePinHelper
 import com.example.system.ImportedDocumentResult
 import com.example.ui.components.BilingualKeyboard
 import com.example.ui.components.InAppCameraDialog
@@ -143,7 +144,6 @@ fun ChatScreen(
     var showAttachStrip by rememberSaveable { mutableStateOf(false) }
     var showOverflowMenu by remember { mutableStateOf(false) }
     var showModeDialog by remember { mutableStateOf(false) }
-    var showInstallOnPhoneDialog by remember { mutableStateOf(false) }
     val textFieldInteraction = remember { MutableInteractionSource() }
     val listState = rememberLazyListState()
 
@@ -354,11 +354,12 @@ fun ChatScreen(
                         )
                         HorizontalDivider()
                         DropdownMenuItem(
-                            text = { Text("تثبيت MITB على هاتفك (APK)") },
+                            text = { Text("تثبيت MITB على الشاشة الرئيسية") },
                             leadingIcon = { Icon(Icons.Filled.AddToHomeScreen, contentDescription = null) },
                             onClick = {
                                 showOverflowMenu = false
-                                showInstallOnPhoneDialog = true
+                                val msg = HomePinHelper.pinMitbToHomeScreen(context)
+                                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                             }
                         )
                         DropdownMenuItem(
@@ -867,31 +868,6 @@ fun ChatScreen(
             confirmButton = {
                 TextButton(onClick = { showModeDialog = false }) {
                     Text("إغلاق")
-                }
-            }
-        )
-    }
-
-    if (showInstallOnPhoneDialog) {
-        AlertDialog(
-            onDismissRequest = { showInstallOnPhoneDialog = false },
-            title = { Text("تثبيت MITB على هاتفك الحقيقي") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "شاشة المعاينة (Preview) هي محاكي داخل المتصفح فقط، ولذلك لا يمكنها تثبيت التطبيق مباشرة على هاتفك من هنا.",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = "لتثبيت MITB على هاتفك مثل الكاميرا واليوتيوب وتيك توك:\n1. اضغط على (⋯) في شريط AI Studio.\n2. اختر تنزيل أو إنشاء ملف التطبيق (APK).\n3. افتح ملف APK على هاتفك واضغط «تثبيت» ليظهر على شاشتك الرئيسية ويعمل دائماً حتى بدون فتح جوجل.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showInstallOnPhoneDialog = false }) {
-                    Text("فهمت")
                 }
             }
         )

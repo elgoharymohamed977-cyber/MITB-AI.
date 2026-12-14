@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AddToHomeScreen
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.GraphicEq
@@ -71,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.local.ConversationEntity
 import com.example.data.local.UserMemoryEntity
+import com.example.system.HomePinHelper
 import com.example.system.MitbLanguages
 
 @Composable
@@ -234,6 +236,24 @@ fun DrawerConversationsContent(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                     )
                 }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            OutlinedButton(
+                onClick = {
+                    val msg = HomePinHelper.pinMitbToHomeScreen(context)
+                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp)
+                    .testTag("drawer_pin_home_button"),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Icon(Icons.Filled.AddToHomeScreen, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("تثبيت على الشاشة الرئيسية")
             }
 
             Spacer(modifier = Modifier.height(14.dp))
