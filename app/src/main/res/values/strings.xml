@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">MITB</string>
+    <string name="nav_chat">المساعد</string>
+    <string name="nav_docs_studio">PDF والصور</string>
+    <string name="nav_screen_lang">الشاشة واللغات</string>
+    <string name="nav_privacy">الخصوصية</string>
+    <string name="widget_description">أيقونة MITB للوصول المباشر للمساعد الذكي من الشاشة الرئيسية</string>
+    <string name="firebase_notice_banner">وضع العرض التجريبي: الإجابات الحالية تجريبية. لتشغيل نموذج Gemini الحي باللغات العربية والإنجليزية وغيرها، يرجى تفعيل Firebase AI Logic.</string>
+    <string name="reminder_channel_name">تذكيرات MITB المجدولة</string>
+    <string name="reminder_channel_desc">إشعارات التذكير التي يحددها المستخدم فقط دون أي رسائل غير مهمة.</string>
+    <string name="screen_share_channel_name">مشاركة الشاشة مع MITB</string>
+    <string name="screen_share_channel_desc">يتيح التقاط شاشة الاختبار أو التطبيق لحلها عند الطلب.</string>
+</resources>

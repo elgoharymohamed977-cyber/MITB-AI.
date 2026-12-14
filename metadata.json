@@ -1,0 +1,6 @@
+{
+  "name": "MITB",
+  "description": "مساعد ذكي متكامل للمهام اليومية، البرمجة، الترجمة، الإبداع، تحليل الصور، والمحادثة الصوتية مع خزنة خصوصية محمية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
